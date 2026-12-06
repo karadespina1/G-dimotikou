@@ -19,7 +19,7 @@ p{margin:0}
 <main id="wiring">
 <header class="activity-header">
   <h1>Συνδέω τις συσκευές</h1>
-  <p>Πάτησε ένα βύσμα και μετά μια φωτισμένη υποδοχή. Μπορείς και να σύρεις το βύσμα κοντά της.</p>
+  <p>Διάλεξε το βύσμα δίπλα στη συσκευή. Πάτησε τη φωτισμένη υποδοχή ή σύρε το βύσμα εκεί.</p>
   <p class="activity-note">Για την οθόνη διάλεξε ένα καλώδιο, HDMI ή VGA.</p>
 </header>
 <div class="wire-toolbar">
@@ -70,7 +70,7 @@ p{margin:0}
 .wire-device.right{grid-template-columns:62px minmax(0,1fr)}
 .wire-device,.wire-plugs,.wire-photo{min-height:0;min-width:0}
 .wire-device.right .wire-photo{grid-column:2;grid-row:1}
-.wire-photo img{width:100%;height:clamp(15px,12cqh,84px);display:block;object-fit:contain;mix-blend-mode:multiply;user-select:none}
+.wire-photo img{width:100%;height:clamp(15px,14cqh,102px);display:block;object-fit:contain;mix-blend-mode:multiply;user-select:none}
 .wire-plugs{display:grid;gap:2px;grid-column:2;grid-row:1;justify-items:center}
 .wire-device.right .wire-plugs{grid-column:1}
 .wire-bench button.wire-plug{position:relative;z-index:4;width:min(100%,57px);height:clamp(22px,8cqh,49px);background:#dae4ee;border:1px solid #8298ae;border-radius:8px;touch-action:none;cursor:grab;color:#172638;font-size:.69rem}
@@ -79,7 +79,8 @@ p{margin:0}
 .wire-bench button.wire-plug:disabled{visibility:hidden}
 .wire-bench button.wire-plug[hidden]{display:none}
 .wire-lines{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.wire-ghost{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-50%);background:#ffdf8d;border-radius:6px;padding:4px}
+.wire-bench .wire-plug:disabled span{font-size:1.1rem}
+.wire-ghost{position:absolute;z-index:6;pointer-events:none;transform:translate(-50%,-50%);background:#ffdf8d;border-radius:6px;padding:4px}
 .wire-ghost.from-right svg{transform:scaleX(-1)}
  .wire-tower figcaption{margin-top:2px;font-size:clamp(.55rem,2cqh,.85rem);line-height:1.1}
 .wire-toolbar{position:relative;z-index:7;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:clamp(3px,1dvh,8px) 8px;border:1px solid #c9d6e2;border-radius:12px;background:#f8fbff}
@@ -88,9 +89,9 @@ p{margin:0}
 #wire-reset{min-height:44px;border:1px solid #71869a;border-radius:8px;background:#fff;color:#172638;padding:6px 10px;font:inherit;font-weight:650;cursor:pointer}
 #wire-reset:focus-visible{outline:3px solid #1452a8;outline-offset:2px}
 @media(max-width:680px){
-  .wire-bench{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);gap:3px;padding:3px}
-  .wire-device,.wire-device.right{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:clamp(.5rem,2.2vw,.78rem);overflow-wrap:anywhere}
-  .wire-photo img{height:clamp(12px,8cqh,46px)}
+  .wire-bench{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);gap:3px;padding:3px}
+  .wire-device,.wire-device.right{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:clamp(.56rem,2.25vw,.8rem);overflow-wrap:anywhere}
+  .wire-photo img{height:clamp(14px,min(12cqh,calc(20cqh - 48px)),70px)}
   .wire-plugs:has(.wire-plug:nth-child(2)){display:flex;gap:2px;width:100%}
   .wire-bench button.wire-plug{width:clamp(24px,9vw,46px);height:clamp(19px,6.6cqh,44px);font-size:clamp(.45rem,1.8vw,.65rem)}
   .wire-bench .wire-plugs:has(.wire-plug:nth-child(2)) .wire-plug{width:min(50%,40px)}
@@ -109,7 +110,7 @@ p{margin:0}
 @media(max-height:450px){
   .activity-header p{display:inline}
   .activity-header .activity-note{display:none}
-  .wire-photo img{height:clamp(11px,8cqh,38px)}
+  .wire-photo img{height:clamp(11px,8cqh,42px)}
   .wire-tower figcaption{display:none}
   .wire-progress{padding:3px 5px;font-size:.72rem}
   .wire-status{font-size:.72rem}
@@ -132,11 +133,18 @@ p{margin:0}
   .wire-case{width:min(100%,376px,56cqh)}
   .wire-tower figcaption{font-size:.85rem}
   .wire-device{font-size:1rem}
-  .wire-photo img{height:clamp(56px,10cqh,72px)}
+  .wire-photo img{height:clamp(44px,14cqh,102px)}
   .wire-device:has(.wire-plug:nth-child(2)){grid-template-columns:minmax(0,1fr) 62px}
   .wire-plugs:has(.wire-plug:nth-child(2)){grid-template-columns:minmax(0,1fr);gap:3px}
   .wire-bench .wire-plugs:has(.wire-plug:nth-child(2)) .wire-plug{height:clamp(32px,8cqh,49px)}
 }
+ .wire-device{border:1px solid #c6d4e2;border-radius:10px;background:#f8fbff;padding:3px}
+.wire-device.active{border-color:#98601c;background:#fff2cc}
+.wire-device.linked{border-color:#a6cdb9;background:#f0faf4}
+.wire-photo{line-height:1.12}
+.wire-bench button.wire-plug{background:#dcecff;border-color:#7899bc}
+.wire-bench button.wire-plug[aria-pressed=true]{background:#ffdf8d}
+.wire-bench button.wire-plug:disabled:not([hidden]){visibility:visible;opacity:.72;background:#d1ebdd;border-color:#8fbea4;cursor:default}
 </style>
 <script>
 (() => {
@@ -215,11 +223,13 @@ p{margin:0}
   function select(lead) {
     selected = lead;
     leads.forEach(item => item.button.setAttribute('aria-pressed', item === lead));
+    for (const device of devices) device.tile.classList.toggle('active', lead?.device === device);
     for (const port of targets) {
       port.button.classList.toggle('available', Boolean(lead && port.type === lead.type && !port.device));
       port.button.classList.remove('drop-hover');
     }
-    if (lead) message('Διάλεξε μια φωτισμένη υποδοχή για το βύσμα: ' + lead.label + '.');
+    if (lead) message(lead.label + ' · Πάτησε τη φωτισμένη υποδοχή.');
+    draw();
   }
 
   function updateProgress() {
@@ -276,6 +286,7 @@ p{margin:0}
       return;
     }
     connections.set(device, {lead, port});
+    device.tile.classList.add('linked');
     updateProgress();
     port.device = device;
     port.button.classList.add('occupied');
@@ -286,6 +297,10 @@ p{margin:0}
     for (const cable of device.leads) {
       cable.button.disabled = true;
       cable.button.hidden = cable !== lead;
+      if (cable === lead) {
+        cable.button.innerHTML = '<span aria-hidden="true">✓</span>';
+        cable.button.setAttribute('aria-label', 'Συνδέθηκε: ' + cable.label);
+      }
     }
     const next = leads.find(item => !item.button.disabled);
     if (fromKeyboard) (next?.button ?? section.querySelector('#wire-reset')).focus({preventScroll:true});
@@ -334,14 +349,18 @@ p{margin:0}
     bench.querySelector('.wire-devices').append(tile);
   });
 
+  function plugFace(lead) {
+    return shape(plugMarkup(lead)) +
+      (lead.device.alternate ? '<span>' + lead.type.toUpperCase() + '</span>' : '');
+  }
+
   function addLead(device, type, group) {
     const button = document.createElement('button');
     const label = device.alternate ? device.name + ' ' + type.toUpperCase() : device.name;
     const lead = {device, type, label, button};
     button.type = 'button';
     button.className = 'wire-plug';
-    button.innerHTML = shape(plugMarkup(lead)) +
-      (device.alternate ? '<span>' + type.toUpperCase() + '</span>' : '');
+    button.innerHTML = plugFace(lead);
     button.setAttribute('aria-label', 'Βύσμα · ' + label);
     button.setAttribute('aria-pressed', 'false');
     let draggedAt = -Infinity;
@@ -389,7 +408,8 @@ p{margin:0}
       const box = node.getBoundingClientRect();
       return {x:box.left - bounds.left + box.width/2, y:box.top - bounds.top + box.height/2};
     };
-    function line(start, end, color) {
+    function line(start, end, color, prominent) {
+      context.globalAlpha = prominent ? 1 : .47;
       context.beginPath();
       context.moveTo(start.x, start.y);
       const curve = Math.max(12, Math.abs(end.x - start.x) * .46);
@@ -397,11 +417,12 @@ p{margin:0}
       context.bezierCurveTo(start.x + sign*curve, start.y + 12, end.x - sign*curve, end.y + 12, end.x, end.y);
       context.lineCap = 'round';
       context.strokeStyle = '#1c2736';
-      context.lineWidth = 6;
+      context.lineWidth = prominent ? 6 : 4;
       context.stroke();
       context.strokeStyle = color;
-      context.lineWidth = 3;
+      context.lineWidth = prominent ? 3 : 2;
       context.stroke();
+      context.globalAlpha = 1;
     }
     ghost.hidden = !drag?.moved;
     for (const lead of leads) {
@@ -411,13 +432,23 @@ p{margin:0}
       const port = connections.get(device)?.port;
       const photo = device.tile.querySelector('img');
       const start = center(photo);
-      if (narrow.matches) start.y += photo.clientHeight / 2 - 4;
-      else start.x += (device.onRight ? -1 : 1) * Math.max(0, photo.clientWidth / 2 - 9);
+      const photoBox = photo.getBoundingClientRect();
+      const photoRatio = photo.naturalWidth / photo.naturalHeight || 1;
+      const visibleWidth = Math.min(photoBox.width, photoBox.height * photoRatio);
+      const visibleHeight = Math.min(photoBox.height, photoBox.width / photoRatio);
+      if (narrow.matches && !window.matchMedia('(max-height:390px)').matches) {
+        start.y += Math.max(0, visibleHeight / 2 - 3);
+      } else {
+        start.x += (device.onRight ? -1 : 1) * Math.max(0, visibleWidth / 2 - 3);
+      }
       const plug = (port?.button ?? button).querySelector('svg');
       const end = moving ? {x:drag.clientX - bounds.left, y:drag.clientY - bounds.top} : center(plug);
       const facing = device.onRight ? 1 : -1;
       if (!moving) end.x += facing * plug.getBoundingClientRect().width * .38;
-      if (!device.direct) line(start, end, port ? '#4ac78d' : lead.type === 'vga' ? '#3d77bd' : '#697c91');
+      if (!device.direct && (port || selected === lead)) {
+        const color = port ? '#168c62' : '#195fa0';
+        line(start, end, color, selected === lead);
+      }
       if (moving) {
         ghost.classList.toggle('from-right', device.onRight);
         ghost.innerHTML = shape(plugMarkup(lead));
@@ -433,8 +464,11 @@ p{margin:0}
     drag = null;
     select(null);
     for (const lead of leads) {
+      lead.device.tile.classList.remove('linked');
       lead.button.disabled = false;
       lead.button.hidden = false;
+      lead.button.innerHTML = plugFace(lead);
+      lead.button.setAttribute('aria-label', 'Βύσμα · ' + lead.label);
     }
     for (const port of targets) {
       port.device = null;
